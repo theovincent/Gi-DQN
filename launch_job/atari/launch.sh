@@ -3,7 +3,7 @@ SHARED_ARGS="--replay_buffer_capacity 1_000_000 --batch_size 32 --gamma 0.99 --h
 
 GAME="Riverraid"
 UPDATE_TO_DATA=0.25  # 0.03125 0.25 4
-ARCHITECTURE_TYPE="impala"  # cnn impala
+ARCHITECTURE_TYPE="impala"  # cnn impala transformer
 GAP=1 # 0 1
 UPDATE_HORIZON=3  # 1 3
 PER=1  # 0 1
