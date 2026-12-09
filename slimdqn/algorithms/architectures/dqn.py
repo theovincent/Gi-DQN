@@ -214,12 +214,12 @@ class DQNNet(nn.Module):
         elif self.architecture_type == "transformer":
             initializer = nn.initializers.xavier_uniform()
             # transformer hyperparameters (only used when architecture_type == "transformer")
-            # ViT-Tiny (embedding dim 192, 3 heads, MLP dim 768) with 7x7 patches and 6 instead of 12 layers
+            # ViT-Small (embedding dim 384, 6 heads, MLP dim 1536) with 7x7 patches and 4 instead of 12 layers
 
-            token_dim: int = 192
+            token_dim: int = 384
             patch_size: int = 7
-            n_transformer_layers: int = 6
-            n_attention_heads: int = 3
+            n_transformer_layers: int = 4
+            n_attention_heads: int = 6
             mlp_ratio: int = 4
 
             # Only the last feature is used: the CLS token goes through a 2-layer MLP
