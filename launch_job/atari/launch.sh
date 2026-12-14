@@ -26,7 +26,7 @@ else
 fi
 if [ $UPDATE_TO_DATA == 4 ]
 then
-    SHARED_ARGS="$SHARED_ARGS --n_epochs 20 --n_training_steps_per_epoch 80_00"
+    SHARED_ARGS="$SHARED_ARGS --n_epochs 20 --n_training_steps_per_epoch 80_000"
 else
     SHARED_ARGS="$SHARED_ARGS --n_epochs 100 --n_training_steps_per_epoch 250_000"
 fi
