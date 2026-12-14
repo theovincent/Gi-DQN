@@ -1,10 +1,10 @@
 SHARED_ARGS="--replay_buffer_capacity 1_000_000 --batch_size 32 --gamma 0.99 --horizon 27_000 \
     --n_initial_samples 20_000 --epsilon_end 0.01 --epsilon_duration 250_000 --learning_rate 6.25e-5"
 
-GAME="Riverraid"
-UPDATE_TO_DATA=2  # 0.03125 0.25 4
-ARCHITECTURE_TYPE="transformer"  # cnn impala transformer
-GAP=0 # 0 1
+GAME="Breakout"
+UPDATE_TO_DATA=4  # 0.03125 0.25 4
+ARCHITECTURE_TYPE="impala"  # cnn impala
+GAP=1 # 0 1
 UPDATE_HORIZON=3  # 1 3
 PER=1  # 0 1
 LAYER_NORM=0  # 0 1
@@ -24,9 +24,9 @@ then
 else
     SHARED_ARGS="$SHARED_ARGS --features 16 32 32 512"
 fi
-if [ $UPDATE_TO_DATA == 2 ]
+if [ $UPDATE_TO_DATA == 4 ]
 then
-    SHARED_ARGS="$SHARED_ARGS --n_epochs 7 --n_training_steps_per_epoch 250_000"
+    SHARED_ARGS="$SHARED_ARGS --n_epochs 20 --n_training_steps_per_epoch 80_00"
 else
     SHARED_ARGS="$SHARED_ARGS --n_epochs 100 --n_training_steps_per_epoch 250_000"
 fi
@@ -56,7 +56,6 @@ SHARED_NAME="LN${LAYER_NORM}_${ARCHITECTURE_TYPE}${ADDGAP}${ADDPER}_UTD${UPDATE_
 C51_ARGS="--experiment_name KL_${SHARED_NAME}_T${TARGET_UPDATE_PERIOD}_${GAME}"
 #launch_job/atari/${PLATFORM}_c51.sh --first_seed 1 --last_seed 3 --n_parallel_seeds 3 $SHARED_ARGS $C51_ARGS
 #launch_job/atari/${PLATFORM}_c51.sh --first_seed 4 --last_seed 5 --n_parallel_seeds 2 $SHARED_ARGS $C51_ARGS
-launch_job/atari/${PLATFORM}_c51.sh --first_seed 1 --last_seed 1 --n_parallel_seeds 1 $SHARED_ARGS $C51_ARGS
 
 # C51RC_ARGS="--experiment_name KL_WD${WEIGHT_DECAY}_${SHARED_NAME}_${GAME} --weight_decay $WEIGHT_DECAY"
 # launch_job/atari/${PLATFORM}_c51rc.sh --first_seed 1 --last_seed 3 --n_parallel_seeds 3 $SHARED_ARGS $C51RC_ARGS
@@ -88,4 +87,3 @@ IC51SHARED_ARGS="--experiment_name KL_K${N_BELLMAN_ITERATIONS}_${SHARED_NAME}_T$
 GIC51SHARED_ARGS="--n_bellman_iterations $N_BELLMAN_ITERATIONS --weight_decay $WEIGHT_DECAY --experiment_name KL_K${N_BELLMAN_ITERATIONS}_WD${WEIGHT_DECAY}_${SHARED_NAME}_T${TARGET_UPDATE_PERIOD}_${GAME}"
 #launch_job/atari/${PLATFORM}_gic51shared.sh --first_seed 1 --last_seed 3 --n_parallel_seeds 3 $SHARED_ARGS $GIC51SHARED_ARGS
 #launch_job/atari/${PLATFORM}_gic51shared.sh --first_seed 4 --last_seed 5 --n_parallel_seeds 2 $SHARED_ARGS $GIC51SHARED_ARGS
-launch_job/atari/${PLATFORM}_gic51shared.sh --first_seed 1 --last_seed 1 --n_parallel_seeds 1 $SHARED_ARGS $GIC51SHARED_ARGS
