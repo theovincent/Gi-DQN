@@ -170,5 +170,7 @@ wandb/
 **.npy
 **.pdf 
 **.png
+**.csv
 experiments/**/exp_output/*
 experiments/**/logs/*
+performance_measurements/perf_measurements/perf_out
