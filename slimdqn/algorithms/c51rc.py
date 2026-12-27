@@ -175,7 +175,8 @@ class C51RC:
         return m
 
     @partial(jax.jit, static_argnames="self")
-    def best_action(self, params: FrozenDict, state: jnp.ndarray):
+    def best_action(self, params: FrozenDict, state: jnp.ndarray, key: jax.random.PRNGKey = None):
+        # key is unused, it is only needed for algorithms with a stochastic action selection (IQN)
         # computes the best action for a single state
         return jnp.argmax(jax.nn.softmax(self.network.apply(params, state), axis=-1) @ self.support)
 

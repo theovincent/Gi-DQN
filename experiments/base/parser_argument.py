@@ -103,7 +103,7 @@ def add_base_arguments(parser: argparse.ArgumentParser):
         help="Type of architecture.",
         type=str,
         default="fc",
-        choices=["cnn", "impala", "fc", "transformer"],
+        choices=["cnn", "impala", "fc"],
     )
     parser.add_argument(
         "-ne",
@@ -118,14 +118,6 @@ def add_base_arguments(parser: argparse.ArgumentParser):
         help="Number of training steps per epoch.",
         type=int,
         default=10_000,
-    )
-    parser.add_argument(
-        "-wtp",
-        "--wind_and_turbulence_power",
-        nargs=2,
-        help="List of wind power (0.0 - 20.0) and turbulence power (0.0 - 2.0)",
-        type=float,
-        default=[15.0, 1.5],
     )
     parser.add_argument(
         "-utd",
@@ -204,6 +196,23 @@ def add_distributional_arguments(parser: argparse.ArgumentParser):
         help="Value of the highest learnable value of the target.",
         type=float,
         default=100,
+    )
+
+
+def add_quantile_arguments(parser: argparse.ArgumentParser):
+    parser.add_argument(
+        "-nq",
+        "--n_quantiles",
+        help="Number of sampled quantile fractions for the online and the target quantiles (N = N').",
+        type=int,
+        default=64,
+    )
+    parser.add_argument(
+        "-nqp",
+        "--n_quantiles_policy",
+        help="Number of quantile fractions used to estimate the Q-values for the action selection (K).",
+        type=int,
+        default=32,
     )
 
 
@@ -320,3 +329,8 @@ def add_gic51_arguments(parser: argparse.ArgumentParser):
     add_n_bellman_iterations(parser)
     add_weight_decay(parser)
     add_distributional_arguments(parser)
+
+
+@output_added_arguments
+def add_iqn_arguments(parser: argparse.ArgumentParser):
+    add_quantile_arguments(parser)
